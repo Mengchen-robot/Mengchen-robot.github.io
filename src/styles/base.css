@@ -63,7 +63,12 @@ td, th { text-align: left; padding: .4em .75em; border: 1px solid var(--home-div
   background: var(--background);
   box-shadow: 0 1px var(--border);
 }
-.masthead__inner-wrap, .page__footer footer { max-width: 1280px; margin: 0 auto; padding: .5em 1em; }
+.masthead__inner-wrap, main {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+.masthead__inner-wrap { padding-block: .5em; }
 .site-links { display: flex; align-items: center; }
 .site-links a { color: var(--nav); display: block; padding: .5rem 0; margin: 0 1rem; }
 .site-links li:first-child a { margin-left: 0; }
@@ -79,7 +84,7 @@ html[data-theme=dark] .fa-sun, html:not([data-theme=dark]) .fa-moon { display: n
   background: var(--footer); color: var(--footer-text);
   border-top: 1px solid var(--footer-border); margin-top: 12rem;
 }
-.page__footer footer { padding: 1rem; }
+.page__footer footer { max-width: 1280px; margin: 0 auto; padding: 1rem; }
 .page__footer a { color: inherit; text-decoration: none; }
 .page__footer a:hover { text-decoration: underline; }
 .page__footer-follow ul { margin: 0; padding: 0; list-style: none; }
