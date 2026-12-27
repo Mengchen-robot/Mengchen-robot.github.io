@@ -1,0 +1,92 @@
+[
+  {
+    "name": "SpaVLA",
+    "image": "spavla-logo.png",
+    "badge": "ICLR 2027",
+    "title": "SpaVLA: From Explicit 3D Spatial Understanding to Robotic Manipulation",
+    "authors": [
+      "Bin Wang*",
+      "Xinyi Chen*",
+      "Mengchen Ma*",
+      "Pingrui Zhang",
+      "Weipeng Zhong",
+      "Xiaoxu Xu",
+      "Jingli Lin",
+      "Shuai Yang",
+      "Jiafei Cao",
+      "Jingbo Wang",
+      "Kailin Li",
+      "Weinan Zhang"
+    ],
+    "prefix": "Accepted at ",
+    "venue": "International Conference on Learning Representations (ICLR)",
+    "year": "2027",
+    "links": {
+      "arXiv": "https://arxiv.org/pdf/2612.11628v2",
+      "Website": "https://blinleaf.github.io/spavla/",
+      "Code": "https://github.com/blinleaf/SpaVLA"
+    }
+  },
+  {
+    "name": "InstructMove",
+    "image": "horizon_logo.png",
+    "badge": "Tech Report 2026",
+    "title": "InstructMove: A Text-Indispensable Benchmark for Instruction-Following Manipulation",
+    "authors": [
+      "Mengao Zhao*",
+      "Ziang Li*",
+      "Chaodong Huang*",
+      "Mengchen Ma*",
+      "Haoyi Jiang",
+      "Yiwei Jin",
+      "Xinjie Wang",
+      "Yun Du",
+      "Xuewu Lin",
+      "Taojun Ding",
+      "Hongyu Xie",
+      "Jackson Jiang",
+      "Chunlei Yu",
+      "Kaihua Zhang",
+      "Lichao Huang",
+      "Liu Liu",
+      "Tianwei Lin",
+      "Zhizhong Su"
+    ],
+    "prefix": "Technical Report, ",
+    "venue": "arXiv:2608.22990",
+    "year": "2026",
+    "links": {
+      "arXiv": "https://arxiv.org/abs/2608.22990",
+      "Code": "https://github.com/HorizonRobotics/RoboOrchardSim"
+    }
+  },
+  {
+    "name": "REAL",
+    "image": "real-teaser.png",
+    "badge": "ECCV 2026",
+    "title": "Exploratory, Communicative, and Deployable: Vision-Driven Embodied Agents for Open-World Mobile Manipulation",
+    "authors": [
+      "Boyu Mi*",
+      "Mengchen Ma*",
+      "Yifei Yao*",
+      "Xing Gao",
+      "Junting Chen",
+      "Yangzi Li",
+      "Zihou Zhu",
+      "Guohao Li",
+      "Zhenfei Yin",
+      "Tai Wang",
+      "Yao Mu",
+      "Jiangmiao Pang",
+      "Hanqing Wang"
+    ],
+    "prefix": "In ",
+    "venue": "European Conference on Computer Vision (ECCV)",
+    "year": "2026",
+    "links": {
+      "arXiv": "https://arxiv.org/abs/2607.13653",
+      "Website": "https://internrobotics.github.io/REAL/",
+      "Code": "https://github.com/InternRobotics/REAL"
+    }
+  }
+]

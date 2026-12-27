@@ -1,0 +1,98 @@
+---
+import '../styles/base.css';
+import '../styles/home.css';
+import '../styles/icons.css';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: string;
+  draft?: boolean;
+}
+const { title, description, lang = 'en', draft } = Astro.props;
+const updated = new Date().toISOString().slice(0, 10);
+const isBlog = Astro.url.pathname.startsWith('/blog/');
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} - Mengchen Ma</title>
+    <meta name="description" content={description} />
+    <meta property="og:site_name" content="Mengchen Ma" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:type" content={isBlog && Astro.url.pathname !== '/blog/' ? 'article' : 'website'} />
+    {Astro.url.pathname === '/' && (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify({
+        '@context': 'https://schema.org', '@type': 'Person', name: 'Mengchen Ma',
+        url: Astro.site?.href, sameAs: ['https://github.com/Mengchen-robot']
+      })} />
+    )}
+    {draft && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="alternate" type="application/rss+xml" title="Mengchen Ma" href="/feed.xml" />
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon-180x180.png" />
+    <link rel="manifest" href="/images/manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Slab:wght@300;400;500&display=swap" />
+    <script is:inline>
+      const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+      function syncTheme() {
+        const choice = localStorage.getItem('theme');
+        document.documentElement.dataset.theme = choice === 'dark' || choice === 'light'
+          ? choice : systemTheme.matches ? 'dark' : 'light';
+      }
+      syncTheme();
+      systemTheme.addEventListener('change', syncTheme);
+    </script>
+  </head>
+  <body>
+    <div class="masthead">
+      <div class="masthead__inner-wrap">
+        <nav class="site-nav" aria-label="Main">
+          <ul class="site-links">
+            <li><a href="/">Mengchen Ma</a></li>
+            <li><a href="/blog/" aria-current={isBlog ? 'page' : undefined}>Blog</a></li>
+            <li>
+              <button id="theme-toggle" type="button" aria-label="Toggle color theme">
+                <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+    <slot />
+    <div class="page__footer">
+      <footer>
+        <a href="/sitemap/">Sitemap</a>
+        <div class="page__footer-follow">
+          <ul class="social-icons">
+            <li><strong>Follow:</strong></li>
+            <li><a href="https://github.com/Mengchen-robot"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
+            <li><a href="/feed.xml"><i class="fa fa-fw fa-rss-square" aria-hidden="true"></i> Feed</a></li>
+          </ul>
+        </div>
+        <div class="page__footer-copyright">
+          © {updated.slice(0, 4)} Mengchen Ma, Powered by <a href="https://astro.build/">Astro</a> &amp;
+          <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a>, a fork of
+          <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/">Minimal Mistakes</a>.<br />
+          Site last updated {updated}
+        </div>
+      </footer>
+    </div>
+    <script>
+      document.querySelector('#theme-toggle')!.addEventListener('click', () => {
+        const root = document.documentElement;
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('theme', root.dataset.theme);
+      });
+    </script>
+  </body>
+</html>

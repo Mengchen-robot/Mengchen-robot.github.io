@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { posts, url } from '../lib/posts';
+const articles = await posts(false);
+---
+<Layout title="Sitemap" description="Pages and published articles by Mengchen Ma.">
+  <main id="main" class="home-page">
+    <h1 class="home-page__name">Sitemap</h1>
+    <ul>
+      <li><a href="/">Mengchen Ma</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      {articles.map(({ id, data }) => <li><a href={url(id)}>{data.title}</a></li>)}
+    </ul>
+  </main>
+</Layout>

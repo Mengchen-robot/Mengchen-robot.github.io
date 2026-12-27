@@ -1,0 +1,314 @@
+:root {
+  --home-accent        : #2a4fd7;
+  --home-text          : #1c1c1d;
+  --home-text-light    : #6b7280;
+  --home-divider       : rgba(0, 0, 0, 0.1);
+  --home-tag-bg        : #f3f4f6;
+}
+
+html[data-theme="dark"] {
+  --home-accent        : #b8c6ff;
+  --home-text          : #f2f2f2;
+  --home-text-light    : #b9bcc0;
+  --home-divider       : rgba(255, 255, 255, 0.16);
+  --home-tag-bg        : rgba(255, 255, 255, 0.09);
+}
+
+#main.home-page {
+  max-width: 52rem;
+  margin: 3rem auto 0;
+  padding: 0 1.25rem;
+  color: var(--home-text);
+  font-family: "Roboto", var(--sans);
+  font-size: 1rem;
+  line-height: 1.7;
+
+  a {
+    color: var(--home-accent);
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+      text-decoration: underline;
+    }
+  }
+}
+
+.home-page__header {
+  margin-bottom: 2rem;
+}
+
+.home-page__name {
+  margin: 0;
+  color: var(--home-text);
+  font-family: "Roboto Slab", Georgia, Times, serif;
+  font-size: 3.25rem;
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.home-page__tagline {
+  margin: 0.5rem 0 0;
+  color: var(--home-text-light);
+  font-size: 1.05rem;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+
+.profile {
+  float: right;
+  width: 30%;
+  margin: 0 0 1rem 1.75rem;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16), 0 2px 10px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.profile__info {
+  margin-top: 0.75rem;
+  color: var(--home-text-light);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+
+  p {
+    margin: 0;
+  }
+}
+
+.profile__links {
+  display: flex;
+  gap: 0.85rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    color: var(--home-text-light);
+    font-size: 1.15rem;
+    transition: color 0.15s ease;
+
+    &:hover,
+    &:focus {
+      color: var(--home-accent);
+      text-decoration: none;
+    }
+  }
+}
+
+.home-bio {
+
+  &::after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+
+  p {
+    margin: 0 0 1.1rem;
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  strong {
+    font-weight: 500;
+  }
+}
+
+.home-page .section-title {
+  margin: 3rem 0 1.25rem;
+  padding: 0;
+  border: 0;
+  color: var(--home-text);
+  font-family: "Roboto Slab", Georgia, Times, serif;
+  font-size: 1.65rem;
+  font-weight: 300;
+  text-transform: lowercase;
+  letter-spacing: 0.01em;
+}
+
+.news {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--home-divider);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+}
+
+.news__date {
+  flex: 0 0 7rem;
+  color: var(--home-accent);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.9;
+  white-space: nowrap;
+}
+
+.news__text {
+  flex: 1 1 18rem;
+
+  strong {
+    font-weight: 500;
+  }
+}
+
+.news__detail {
+  flex: 1 1 100%;
+  margin-left: 8.25rem;
+  color: var(--home-text-light);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.pub-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pub {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--home-divider);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.pub__preview {
+  flex: 0 0 6.5rem;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14), 0 1px 6px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.pub__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pub__venue {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 3px;
+  background-color: var(--home-accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+
+html[data-theme="dark"] .pub__venue {
+  color: #1c1c1d;
+}
+
+.pub__title {
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.pub__authors {
+  font-size: 0.95rem;
+
+  em {
+    font-style: normal;
+    border-bottom: 1px solid currentColor;
+  }
+
+  sup {
+    font-size: 0.7em;
+  }
+}
+
+.pub__note {
+  color: var(--home-text-light);
+  font-size: 0.8rem;
+}
+
+.pub__periodical {
+  color: var(--home-text-light);
+  font-size: 0.9rem;
+}
+
+.pub__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+}
+
+.pub__btn {
+  padding: 0.2rem 0.9rem;
+  border: 1px solid var(--home-text-light);
+  border-radius: 3px;
+  color: var(--home-text) !important;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  transition: color 0.15s ease, border-color 0.15s ease;
+
+  &:hover,
+  &:focus {
+    border-color: var(--home-accent);
+    color: var(--home-accent) !important;
+    text-decoration: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-page__name {
+    font-size: 2.4rem;
+  }
+
+  .profile {
+    float: none;
+    width: 60%;
+    margin: 0 auto 1.5rem;
+    text-align: center;
+  }
+
+  .profile__links {
+    justify-content: center;
+  }
+
+  .news__date {
+    flex-basis: 100%;
+  }
+
+  .news__detail {
+    margin-left: 0;
+  }
+
+  .pub__preview {
+    display: none;
+  }
+}

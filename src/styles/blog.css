@@ -1,0 +1,77 @@
+.journal { --muted: var(--home-text-light); --line: 1px solid var(--home-divider); }
+.journal [hidden] { display: none !important; }
+.journal .tools, .journal .topics, .journal .meta, .journal .search {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1.15rem;
+}
+.journal .tools { justify-content: space-between; padding-bottom: 1rem; border-bottom: var(--line); }
+#main.journal .topics a { color: var(--muted); font-size: .9rem; }
+#main.journal .topics a[aria-current=true] {
+  color: var(--home-accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: .45rem;
+}
+.journal .search {
+  flex-wrap: nowrap;
+  gap: .6rem;
+  margin: 0;
+  padding: .3rem .7rem;
+  border: var(--line);
+  border-radius: .35rem;
+  color: var(--muted);
+  font-size: .8rem;
+}
+.journal .search:focus-within { border-color: var(--home-accent); }
+.journal input[type=search] {
+  margin: 0; padding: 0; width: 10rem;
+  font: inherit; line-height: 1.9;
+  border: 0; outline: 0; box-shadow: none;
+  color: var(--home-text); background: transparent;
+}
+.journal input::placeholder { color: var(--muted); }
+.journal .section-title { margin: 2.1rem 0 .2rem; }
+.journal .entry { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); padding: 1.45rem 0; }
+.journal .entry + .entry { border-top: var(--line); }
+.journal time { font: .78rem/1.9 Monaco, Consolas, monospace; color: var(--muted); }
+.journal .entry time { margin-top: .13rem; }
+.journal .entry h3 { margin: 0; font-size: 1.2rem; font-weight: 500; line-height: 1.45; }
+#main.journal .entry h3 a { color: var(--home-text); }
+#main.journal .entry h3 a:hover { color: var(--home-accent); text-decoration: none; }
+.journal .entry p { font-size: .93rem; margin: .48rem 0 .7rem; color: var(--muted); }
+.journal .meta { font-size: .79rem; gap: .3rem .85rem; }
+.journal .draft {
+  background: var(--home-tag-bg);
+  color: var(--home-text);
+  padding: .04rem .4rem;
+  border-radius: 3px;
+  font-size: .72rem;
+}
+.journal #no-results { padding: 2.2rem 0; color: var(--muted); }
+#main.post { max-width: 43rem; overflow-wrap: anywhere; }
+.post .back { font-size: .9rem; }
+.post h1 { margin: 1.3rem 0 .8rem; font: 500 2rem/1.4 "Roboto Slab", Georgia, serif; }
+.post header { padding-bottom: 1.65rem; border-bottom: var(--line); }
+.post .contents { margin: 2rem 0; border-left: 2px solid var(--home-accent); padding-left: 1rem; font-size: .86rem; }
+.post .contents ul { margin: .4rem 0 0; }
+.post .contents li { margin: .22rem 0; }
+.post .contents .sub { padding-left: .9rem; }
+.post .prose { line-height: 1.9; margin: 2rem 0; padding-bottom: 1.2rem; border-bottom: var(--line); }
+.post .prose :is(h2,h3,h4) { scroll-margin-top: 5rem; line-height: 1.5; }
+.post .prose h2 { font-size: 1.4rem; }
+.post .prose h3 { font-size: 1.16rem; }
+.post .prose pre { padding: 1.15rem; border-radius: .35rem; font-size: .82rem; line-height: 1.65; }
+.post .prose pre code { color: inherit; }
+.post .prose .katex-display, .post .prose table { overflow-x: auto; display: block; }
+.post .prose :is(img,video) { max-width: 100%; height: auto; }
+@media (min-width: 1260px) {
+  .post .contents { position: sticky; top: 6rem; float: right; width: 11rem; margin: 2rem -13rem 0 0; max-height: calc(100vh - 8rem); overflow-y: auto; }
+}
+@media (max-width: 650px) {
+  .journal .tools { gap: 1.35rem; }
+  .journal .search, .journal input[type=search] { width: 100%; }
+  .journal .entry { grid-template-columns: 1fr; gap: .5rem; }
+  .post h1 { font-size: 1.65rem; }
+}

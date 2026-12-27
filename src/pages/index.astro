@@ -1,0 +1,69 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Content as Bio } from '../data/bio.md';
+import experience from '../data/experience.json';
+import publications from '../data/publications.json';
+const title = 'Mengchen Ma';
+const description = 'M.S. student in Robotics Engineering at Southeast University, working on Embodied AI and Reinforcement Learning.';
+---
+<Layout title={title} description={description}>
+  <main id="main" class="home-page">
+    <article>
+      <header class="home-page__header">
+        <h1 class="home-page__name">{title}</h1>
+        <p class="home-page__tagline">Embodied AI &amp; Reinforcement Learning</p>
+      </header>
+
+      <div class="profile">
+        <img src="/images/2C2CBBB9-1775-4E10-8140-39F415FA6B67_1_105_c.png" alt="Mengchen Ma" />
+        <div class="profile__info">
+          <p>M.S. in Robotics Engineering</p>
+          <p>Southeast University</p>
+          <p>Shanghai, China</p>
+        </div>
+        <ul class="profile__links">
+          <li><a href="mailto:mmengchen4@gmail.com" title="Email"><i class="fas fa-envelope" aria-hidden="true"></i><span class="sr-only">Email</span></a></li>
+          <li><a href="https://github.com/Mengchen-robot" title="GitHub"><i class="fab fa-github" aria-hidden="true"></i><span class="sr-only">GitHub</span></a></li>
+          <li><a href="https://scholar.google.com/citations?user=RKTtQiQAAAAJ&amp;hl=zh-CN" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i><span class="sr-only">Google Scholar</span></a></li>
+        </ul>
+      </div>
+      <div class="home-bio"><Bio /></div>
+
+      <h2 class="section-title">Experience</h2>
+      <ul class="news">
+        {experience.map(job => (
+          <li>
+            <span class="news__date">{job.date}</span>
+            <span class="news__text"><strong>{job.employer}</strong>{job.role}</span>
+            <span class="news__detail">{job.detail}</span>
+          </li>
+        ))}
+      </ul>
+
+      <h2 class="section-title">Selected Publications</h2>
+      <ol class="pub-list">
+        {publications.map(paper => (
+          <li class="pub">
+            <div class="pub__preview">
+              <img src={'/images/publications/' + paper.image} alt={paper.name} />
+            </div>
+            <div class="pub__body">
+              <abbr class="pub__venue">{paper.badge}</abbr>
+              <div class="pub__title">{paper.title}</div>
+              <div class="pub__authors">{paper.authors.map((author, index) => {
+                const name = author.replace(/\*$/, '');
+                return <>{index > 0 && ', '}{name === title ? <em>{name}</em> : name}{author.endsWith('*') && <sup>*</sup>}</>;
+              })}</div>
+              {paper.authors.some(name => name.endsWith('*')) &&
+                <div class="pub__note"><sup>*</sup> Equal contribution.</div>}
+              <div class="pub__periodical">{paper.prefix}<i>{paper.venue}</i>, {paper.year}</div>
+              <div class="pub__links">
+                {Object.entries(paper.links).map(([label, link]) => <a class="pub__btn" href={link}>{label}</a>)}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </article>
+  </main>
+</Layout>

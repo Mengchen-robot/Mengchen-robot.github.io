@@ -1,0 +1,19 @@
+/* Font Awesome Free 6 and Academicons 1.9.4, distributed under SIL OFL 1.1. */
+@font-face { font-family: FA; src: url(/fonts/fa-solid-900.woff2); font-weight: 900; font-display: block; }
+@font-face { font-family: Brands; src: url(/fonts/fa-brands-400.woff2); font-display: block; }
+@font-face { font-family: Academicons; src: url(/fonts/academicons.woff); font-display: block; }
+.fa, .fa-solid, .fas, .fab, .ai {
+  font: 900 1em/1 FA;
+  display: inline-block;
+  -webkit-font-smoothing: antialiased;
+}
+.fab { font-family: Brands; font-weight: normal; }
+.ai { font-family: Academicons; font-weight: normal; }
+.fa-sun::before { content: "\f185"; }
+.fa-moon::before { content: "\f186"; }
+.fa-envelope::before { content: "\f0e0"; }
+.fa-magnifying-glass::before { content: "\f002"; }
+.fa-github::before { content: "\f09b"; }
+.fa-rss-square::before { content: "\f143"; color: #fa9b39; }
+.ai-google-scholar::before { content: "\e9d4"; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

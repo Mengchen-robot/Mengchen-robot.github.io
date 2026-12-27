@@ -1,0 +1,40 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { posts, day } from '../../lib/posts';
+import 'katex/dist/katex.min.css';
+import '../../styles/blog.css';
+
+export async function getStaticPaths() {
+  return (await posts()).map(entry => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { title, date, description, tags, lang, draft } = entry.data;
+const { Content, headings } = await render(entry);
+const sections = headings.filter(h => h.depth === 2 || h.depth === 3);
+---
+<Layout title={title} description={description} lang={lang} draft={draft}>
+  <main id="main" class="home-page journal post">
+    <a href="/blog/" class="back">← Blog</a>
+    <article>
+      <header>
+        <h1>{title}</h1>
+        <div class="meta">
+          <time datetime={day(date)}>{day(date)}</time>
+          {draft && <span class="draft">Draft</span>}
+          {tags.map(tag => <a href={'/blog/?tag=' + encodeURIComponent(tag)}>#{tag}</a>)}
+        </div>
+      </header>
+      {sections.length > 1 && (
+        <nav class="contents" aria-label={lang === 'zh-CN' ? '文章目录' : 'Contents'}>
+          <strong>{lang === 'zh-CN' ? '文章目录' : 'On this page'}</strong>
+          <ul>
+            {sections.map(h => <li class:list={{ sub: h.depth === 3 }}><a href={'#' + h.slug}>{h.text}</a></li>)}
+          </ul>
+        </nav>
+      )}
+      <div class="prose"><Content /></div>
+    </article>
+    <a href="/blog/" class="back">← {lang === 'zh-CN' ? '返回文章列表' : 'All posts'}</a>
+  </main>
+</Layout>

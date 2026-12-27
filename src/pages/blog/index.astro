@@ -1,0 +1,81 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { posts, day, url } from '../../lib/posts';
+import '../../styles/blog.css';
+
+const entries = await posts();
+const tags = [...new Set(entries.flatMap(post => post.data.tags))];
+const years = [...new Set(entries.map(post => post.data.date.getUTCFullYear()))];
+const description = 'Research notes on embodied AI, reinforcement learning and robotics.';
+---
+<Layout title="Blog" description={description}>
+  <main id="main" class="home-page journal">
+    <header class="home-page__header">
+      <h1 class="home-page__name">Blog</h1>
+      {entries.length > 0 && <p class="home-page__tagline">{description}</p>}
+    </header>
+    {entries.length > 0 && (
+      <>
+        <div class="tools">
+          <nav aria-label="Filter by topic" class="topics">
+            <a href="/blog/" aria-current="true" data-filter="">All</a>
+            {tags.map(tag => <a data-filter={tag} href={'?tag=' + encodeURIComponent(tag)}>{tag}</a>)}
+          </nav>
+          <label class="search">
+            <i aria-hidden="true" class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" aria-label="Search articles" placeholder="Search posts" />
+          </label>
+        </div>
+        {years.map(year => (
+          <section data-year>
+            <h2 class="section-title">{year}</h2>
+            {entries.filter(({ data }) => data.date.getUTCFullYear() === year).map(({ id, data }) => (
+              <article class="entry" data-tags={JSON.stringify(data.tags)}>
+                <time datetime={day(data.date)}>{data.date.toLocaleDateString('en-US', {
+                  month: 'short', day: '2-digit', timeZone: 'UTC'
+                })}</time>
+                <div>
+                  <h3 lang={data.lang}><a href={url(id)}>{data.title}</a></h3>
+                  <p lang={data.lang}>{data.description}</p>
+                  <div class="meta">
+                    {data.draft && <span class="draft">Draft</span>}
+                    {data.tags.map(tag => <a href={'?tag=' + encodeURIComponent(tag)}>#{tag}</a>)}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </section>
+        ))}
+        <p id="no-results" role="status" hidden>No matching posts. <a href="/blog/">Clear filters</a></p>
+      </>
+    )}
+  </main>
+</Layout>
+<script>
+  const search = document.querySelector<HTMLInputElement>('.search input');
+  if (search) {
+    const controls = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-filter]'));
+    const tag = new URLSearchParams(location.search).get('tag') || '';
+    for (const item of controls) {
+      item.setAttribute('aria-current', String(item.dataset.filter === tag));
+    }
+    function filter() {
+      const query = search!.value.toLowerCase().trim();
+      let total = 0;
+      for (const group of document.querySelectorAll<HTMLElement>('[data-year]')) {
+        let visible = 0;
+        for (const entry of group.querySelectorAll<HTMLElement>('.entry')) {
+          const tags: string[] = JSON.parse(entry.dataset.tags!);
+          entry.hidden = (!!tag && !tags.includes(tag)) || !entry.textContent!.toLowerCase().includes(query);
+          if (!entry.hidden) visible++;
+        }
+        group.hidden = !visible;
+        total += visible;
+      }
+      document.getElementById('no-results')!.hidden = total > 0;
+    }
+    search.addEventListener('input', filter);
+    window.addEventListener('pageshow', filter);
+    filter();
+  }
+</script>
